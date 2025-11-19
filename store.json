@@ -1,0 +1,36 @@
+{
+  "defaultChannelId": "1439366918610882753",
+  "reactionRoles": {
+    "MESSAGE_ID": {
+      "😀": "ROLE_ID",
+      "🔥": "ROLE_ID"
+    },
+    "uhhhhhhhhh": {
+      "💀": "1439369453132578816"
+    },
+    "1440198257228910725": {
+      "💀": "1439369453132578816"
+    }
+  },
+  "verifications": {
+    "DISCORD_USER_ID": {
+      "robloxUserId": 12345678,
+      "robloxUsername": "PlayerName",
+      "verifiedAt": "2025-11-18T00:00:00Z"
+    },
+    "1320249426354245703": {
+      "robloxUserId": 1055222474,
+      "robloxUsername": "lcmandclo324",
+      "verifiedAt": "2025-11-18T04:55:38.095Z"
+    },
+    "751497133382828154": {
+      "robloxUserId": 1801342411,
+      "robloxUsername": "Klujeczek",
+      "verifiedAt": "2025-11-18T05:06:38.508Z"
+    }
+  },
+  "rankToRole": {
+    "5": "1439369381300670657",
+    "255": "1439399289271877632"
+  }
+}
