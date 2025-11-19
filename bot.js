@@ -113,18 +113,19 @@ client.on('interactionCreate', async interaction => {
     return interaction.reply({ content: 'You need leadership permissions to use this command.', flags: MessageFlags.Ephemeral });
   }
 
-  // announce
-  if (interaction.commandName === 'announce') {
-    const msg = interaction.options.getString('message', true);
-    const title = interaction.options.getString('title') || 'Faction Announcement';
-    const image = interaction.options.getString('image');
-    const channel = resolveChannel(interaction);
+// announce
+if (interaction.commandName === 'announce') {
+  const msg = interaction.options.getString('message', true);
+  const title = interaction.options.getString('title') || 'Faction Announcement';
+  const image = interaction.options.getString('image');
+  const ping = interaction.options.getBoolean('ping') || false;
+  const channel = resolveChannel(interaction);
   if (!channel) return interaction.reply({ content: 'No channel set. Use /setchannel or specify a channel option.', flags: MessageFlags.Ephemeral });
 
-    const embed = syndicateEmbed(title, msg, image);
-    await channel.send({ content: '📢', embeds: [embed] });
+  const embed = syndicateEmbed(title, msg, image);
+  await channel.send({ content: ping ? '@everyone 📢' : '📢', embeds: [embed] });
   await interaction.reply({ content: `Announcement posted in #${channel.name}.`, flags: MessageFlags.Ephemeral });
-  }
+}
 
   // reactionrole
   if (interaction.commandName === 'reactionrole') {
@@ -170,19 +171,19 @@ client.on('interactionCreate', async interaction => {
   await interaction.reply({ content: `Default channel set to #${ch.name}.`, flags: MessageFlags.Ephemeral });
   }
 
-  // send (POV)
-  if (interaction.commandName === 'send') {
-    const msg = interaction.options.getString('message', true);
-    const title = interaction.options.getString('title') || 'The droid has something to say!';
-    const image = interaction.options.getString('image');
-    const channel = resolveChannel(interaction);
+// send
+if (interaction.commandName === 'send') {
+  const msg = interaction.options.getString('message', true);
+  const title = interaction.options.getString('title') || 'The droid has something to say!';
+  const image = interaction.options.getString('image');
+  const ping = interaction.options.getBoolean('ping') || false;
+  const channel = resolveChannel(interaction);
   if (!channel) return interaction.reply({ content: 'No channel set. Use /setchannel or specify a channel option.', flags: MessageFlags.Ephemeral });
 
-    const embed = syndicateEmbed(title, msg, image);
-    await channel.send({ embeds: [embed] });
+  const embed = syndicateEmbed(title, msg, image);
+  await channel.send({ content: ping ? '@everyone' : null, embeds: [embed] });
   await interaction.reply({ content: `Message sent to #${channel.name}.`, flags: MessageFlags.Ephemeral });
-  }
-
+}
   // /verify
   if (interaction.commandName === 'verify') {
     const username = interaction.options.getString('username', true);
