@@ -9,7 +9,8 @@ const commands = [
       { name: 'message', description: 'Announcement text', type: 3, required: true },
       { name: 'title', description: 'Embed title', type: 3, required: false },
       { name: 'image', description: 'Embed image URL', type: 3, required: false },
-      { name: 'channel', description: 'Target channel', type: 7, required: false }
+      { name: 'channel', description: 'Target channel', type: 7, required: false },
+      { name: 'ping', description: 'Ping @everyone?', type: 5, required: false }
     ]
   },
   {
